@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A0F;
+    --card: #111118;
+    --card2: #16161F;
+    --violet: #7C3AED;
+    --violet-light: #A78BFA;
+    --violet-dim: rgba(124,58,237,0.15);
+    --text: #F8F8FF;
+    --muted: #8B8BA7;
+    --border: #2D2D3A;
+    --glass: rgba(17,17,24,0.7);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* CURSOR SPOTLIGHT */
+  #spotlight {
+    position: fixed;
+    pointer-events: none;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    transform: translate(-50%,-50%);
+    transition: opacity 0.3s;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--text), var(--violet-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    cursor: pointer;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-admin-btn {
+    background: var(--violet-dim);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--violet-light);
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .nav-admin-btn:hover { background: rgba(124,58,237,0.25); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 4rem;
+  }
+  .hero-inner { max-width: 700px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--violet-light);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--violet-light);
+  }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--violet-light), #C4B5FD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+    max-width: 500px; margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--violet);
+    color: #fff;
+    border: none; padding: 0.85rem 2rem;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #6D28D9; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--violet-light); color: var(--violet-light); }
+
+  /* PROJECTS */
+  #projects { padding: 7rem 4rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--violet-light); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600; letter-spacing: -0.02em;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    border-color: rgba(124,58,237,0.5);
+    transform: translateY(-3px);
+  }
+  .project-img {
+    width: 100%; height: 200px;
+    object-fit: cover; display: block;
+    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+  }
+  .project-img-placeholder {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #1e1b4b 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .project-body { padding: 1.5rem; }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    color: var(--muted); font-size: 0.875rem; line-height: 1.6;
+  }
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center; padding: 4rem;
+    color: var(--muted); font-size: 0.9rem;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+
+  /* FEEDBACK */
+  #feedback { padding: 5rem 4rem; background: linear-gradient(180deg, transparent, rgba(124,58,237,0.03), transparent); }
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .feedback-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.25s;
+  }
+  .feedback-card:hover { border-color: rgba(124,58,237,0.3); }
+  .feedback-quote {
+    font-size: 2rem; color: var(--violet);
+    line-height: 1; margin-bottom: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .feedback-text {
+    color: var(--muted); font-size: 0.9rem; line-height: 1.65;
+    margin-bottom: 1rem; font-style: italic;
+  }
+  .feedback-user {
+    font-weight: 500; font-size: 0.85rem; color: var(--violet-light);
+  }
+
+  /* CONTACT */
+  #contact { padding: 6rem 4rem; }
+  .contact-inner {
+    display: flex; align-items: flex-start; gap: 5rem; flex-wrap: wrap;
+  }
+  .contact-text { flex: 1; min-width: 280px; }
+  .contact-big {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .contact-big span {
+    background: linear-gradient(135deg, var(--violet-light), #C4B5FD);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .contact-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .socials { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0.5rem; }
+  .social-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; text-decoration: none;
+    color: var(--text); font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .social-link:hover {
+    border-color: rgba(124,58,237,0.4);
+    background: var(--card2);
+    color: var(--violet-light);
+  }
+  .social-icon {
+    width: 36px; height: 36px;
+    background: var(--violet-dim);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .social-name { font-weight: 500; }
+  .social-handle { font-size: 0.78rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 0.8rem;
+  }
+
+  /* ===================== ADMIN PANEL ===================== */
+  #admin-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(5,5,8,0.95);
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+  }
+  #admin-overlay.open { display: flex; }
+
+  .admin-wrap {
+    display: flex; width: 100%; min-height: 100%;
+  }
+
+  /* Sidebar */
+  .admin-sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 2rem 0;
+    position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  .admin-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--violet-light);
+    padding: 0 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .admin-nav { flex: 1; }
+  .admin-nav-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    color: var(--muted); font-size: 0.875rem;
+    cursor: pointer; transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .admin-nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .admin-nav-item.active {
+    color: var(--violet-light);
+    background: var(--violet-dim);
+    border-left-color: var(--violet-light);
+  }
+  .admin-close-btn {
+    margin: 1rem 1.5rem 0;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--muted); padding: 0.6rem 1rem;
+    border-radius: 8px; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .admin-close-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+  /* Main */
+  .admin-main {
+    flex: 1; padding: 2.5rem 3rem; overflow-y: auto;
+  }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+
+  .admin-section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem; font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .admin-section-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+
+  /* Form */
+  .admin-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-row.one { grid-template-columns: 1fr; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .field label {
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .field input, .field textarea, .field select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--violet-light); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field select option { background: #1a1a2e; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
+
+  .btn-add {
+    background: var(--violet); color: #fff;
+    border: none; padding: 0.65rem 1.4rem;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-add:hover { background: #6D28D9; }
+
+  /* Items list */
+  .admin-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .admin-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    transition: border-color 0.2s;
+  }
+  .admin-item:hover { border-color: rgba(124,58,237,0.3); }
+  .admin-item-img {
+    width: 56px; height: 56px; border-radius: 8px;
+    object-fit: cover; flex-shrink: 0;
+    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .admin-item-info { flex: 1; }
+  .admin-item-title { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .admin-item-meta { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+  .admin-item-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+  .btn-delete {
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25);
+    color: #ef4444; padding: 0.4rem 0.75rem;
+    border-radius: 6px; cursor: pointer; font-size: 0.78rem;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+  }
+  .btn-delete:hover { background: rgba(239,68,68,0.2); }
+
+  .list-empty {
+    text-align: center; padding: 2.5rem;
+    color: var(--muted); font-size: 0.85rem;
+    border: 1px dashed var(--border); border-radius: 10px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #10b981; color: #fff;
+    padding: 0.75rem 1.5rem; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 500;
+    z-index: 9999; opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.3s; font-family: 'Inter', sans-serif;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, #projects, #feedback, #contact { padding: 5rem 1.5rem 3rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .admin-sidebar { width: 200px; }
+    .admin-main { padding: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-inner { flex-direction: column; gap: 2.5rem; }
+  }
+
+  @media (max-width: 520px) {
+    .admin-wrap { flex-direction: column; }
+    .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 1rem; gap: 0.5rem; align-items: center; }
+    .admin-logo { padding: 0; border: none; margin: 0; }
+    .admin-nav { display: flex; flex-wrap: wrap; }
+    .admin-nav-item { padding: 0.5rem 0.75rem; border-left: none; border-radius: 6px; }
+    .admin-nav-item.active { border-left: none; }
+    .admin-close-btn { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="spotlight"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="scrollToTop()">JD.</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#feedback">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-admin-btn" onclick="openAdmin()">⚙ Admin</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Développeur & Designer</div>
+    <h1 class="hero-title">
+      Je crée des<br><span>expériences digitales</span><br>mémorables.
+    </h1>
+    <p class="hero-sub">
+      Passionné par le design et le code, je transforme des idées en interfaces élégantes et des fonctionnalités complexes en produits simples à utiliser.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Voir mes projets</a>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Me contacter</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <p class="section-label">Travaux récents</p>
+    <h2 class="section-title">Mes projets</h2>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <div class="empty-state">Aucun projet pour l'instant.<br>Ajoutez-en depuis le panneau admin.</div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="section-header">
+    <p class="section-label">Ce qu'on dit</p>
+    <h2 class="section-title">Témoignages</h2>
+  </div>
+  <div class="feedback-grid" id="feedback-grid">
+    <div class="empty-state" style="grid-column:1/-1">Aucun avis pour l'instant.<br>Ajoutez-en depuis le panneau admin.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <h2 class="contact-big">Travaillons<br><span>ensemble.</span></h2>
+      <p class="contact-sub">Disponible pour des missions freelance, collaborations et projets ambitieux.</p>
+    </div>
+    <div class="socials" id="socials-list">
+      <div class="empty-state">Aucun réseau social.<br>Ajoutez-en depuis l'admin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 — Portfolio</span>
+  <span>Fait avec ❤ et trop de café</span>
+</footer>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="admin-overlay">
+  <div class="admin-wrap">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">⚡ Admin Panel</div>
+      <nav class="admin-nav">
+        <div class="admin-nav-item active" onclick="switchPanel('projects')">
+          <span>📁</span> Projets
+        </div>
+        <div class="admin-nav-item" onclick="switchPanel('feedback')">
+          <span>💬</span> Feedbacks
+        </div>
+        <div class="admin-nav-item" onclick="switchPanel('contact')">
+          <span>🔗</span> Contact
+        </div>
+      </nav>
+      <button class="admin-close-btn" onclick="closeAdmin()">✕ Fermer</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Projects Panel -->
+      <div class="admin-panel active" id="panel-projects">
+        <h2 class="admin-section-title">Projets</h2>
+        <p class="admin-section-sub">Gérez vos projets affichés sur le portfolio.</p>
+
+        <div class="admin-form">
+          <div class="form-row">
+            <div class="field">
+              <label>Titre du projet</label>
+              <input type="text" id="proj-title" placeholder="Mon super projet">
+            </div>
+            <div class="field">
+              <label>URL de l'image</label>
+              <input type="text" id="proj-img" placeholder="https://... ou laissez vide">
+            </div>
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea id="proj-desc" placeholder="Décrivez votre projet..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-add" onclick="addProject()">+ Ajouter le projet</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="admin-projects-list">
+          <div class="list-empty">Aucun projet ajouté.</div>
+        </div>
+      </div>
+
+      <!-- Feedback Panel -->
+      <div class="admin-panel" id="panel-feedback">
+        <h2 class="admin-section-title">Feedbacks</h2>
+        <p class="admin-section-sub">Ajoutez les témoignages de vos clients.</p>
+
+        <div class="admin-form">
+          <div class="form-row">
+            <div class="field">
+              <label>Nom / Utilisateur</label>
+              <input type="text" id="fb-user" placeholder="Alice Martin">
+            </div>
+            <div class="field">
+              <label>Poste / Contexte</label>
+              <input type="text" id="fb-role" placeholder="CEO chez Startup">
+            </div>
+          </div>
+          <div class="field">
+            <label>Témoignage</label>
+            <textarea id="fb-text" placeholder="Ce développeur est exceptionnel..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-add" onclick="addFeedback()">+ Ajouter le témoignage</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="admin-feedback-list">
+          <div class="list-empty">Aucun témoignage ajouté.</div>
+        </div>
+      </div>
+
+      <!-- Contact Panel -->
+      <div class="admin-panel" id="panel-contact">
+        <h2 class="admin-section-title">Réseaux sociaux</h2>
+        <p class="admin-section-sub">Gérez vos liens de contact et réseaux.</p>
+
+        <div class="admin-form">
+          <div class="form-row">
+            <div class="field">
+              <label>Réseau social</label>
+              <select id="ct-network">
+                <option value="GitHub">GitHub</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Twitter / X">Twitter / X</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Dribbble">Dribbble</option>
+                <option value="Behance">Behance</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Email">Email</option>
+                <option value="Site web">Site web</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nom affiché</label>
+              <input type="text" id="ct-name" placeholder="@monpseudo">
+            </div>
+          </div>
+          <div class="field">
+            <label>URL / Lien</label>
+            <input type="text" id="ct-link" placeholder="https://github.com/...">
+          </div>
+          <div class="form-actions">
+            <button class="btn-add" onclick="addContact()">+ Ajouter le lien</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="admin-contact-list">
+          <div class="list-empty">Aucun lien ajouté.</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  // SPOTLIGHT
+  const spotlight = document.getElementById('spotlight');
+  document.addEventListener('mousemove', e => {
+    spotlight.style.left = e.clientX + 'px';
+    spotlight.style.top = e.clientY + 'px';
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // DATA
+  let data = JSON.parse(localStorage.getItem('portfolio_data') || JSON.stringify({
+    projects: [], feedback: [], contacts: []
+  }));
+
+  function save() {
+    localStorage.setItem('portfolio_data', JSON.stringify(data));
+  }
+
+  function showToast(msg, color = '#10b981') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = color;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ADMIN
+  function openAdmin() {
+    document.getElementById('admin-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderAdminLists();
+  }
+  function closeAdmin() {
+    document.getElementById('admin-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    renderPortfolio();
+  }
+  function switchPanel(name) {
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // NETWORK ICONS
+  const networkIcons = {
+    'GitHub': '🐙', 'LinkedIn': '💼', 'Twitter / X': '🐦',
+    'Instagram': '📸', 'Dribbble': '🎨', 'Behance': '🖌️',
+    'YouTube': '▶️', 'Email': '✉️', 'Site web': '🌐', 'Autre': '🔗'
+  };
+
+  // ====== PROJECTS ======
+  function addProject() {
+    const title = document.getElementById('proj-title').value.trim();
+    const img = document.getElementById('proj-img').value.trim();
+    const desc = document.getElementById('proj-desc').value.trim();
+    if (!title) { showToast('Titre requis', '#ef4444'); return; }
+    data.projects.push({ id: Date.now(), title, img, desc });
+    save();
+    document.getElementById('proj-title').value = '';
+    document.getElementById('proj-img').value = '';
+    document.getElementById('proj-desc').value = '';
+    renderAdminProjects();
+    showToast('✓ Projet ajouté');
+  }
+
+  function deleteProject(id) {
+    data.projects = data.projects.filter(p => p.id !== id);
+    save(); renderAdminProjects();
+    showToast('Projet supprimé', '#8B8BA7');
+  }
+
+  function renderAdminProjects() {
+    const list = document.getElementById('admin-projects-list');
+    if (!data.projects.length) {
+      list.innerHTML = '<div class="list-empty">Aucun projet ajouté.</div>'; return;
+    }
+    list.innerHTML = data.projects.map(p => `
+      <div class="admin-item">
+        <div class="admin-item-img">${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" onerror="this.parentElement.textContent='📁'">` : '📁'}</div>
+        <div class="admin-item-info">
+          <div class="admin-item-title">${p.title}</div>
+          <div class="admin-item-meta">${p.desc || 'Pas de description'}</div>
+        </div>
+        <div class="admin-item-actions">
+          <button class="btn-delete" onclick="deleteProject(${p.id})">Supprimer</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ====== FEEDBACK ======
+  function addFeedback() {
+    const user = document.getElementById('fb-user').value.trim();
+    const role = document.getElementById('fb-role').value.trim();
+    const text = document.getElementById('fb-text').value.trim();
+    if (!user || !text) { showToast('Nom et témoignage requis', '#ef4444'); return; }
+    data.feedback.push({ id: Date.now(), user, role, text });
+    save();
+    document.getElementById('fb-user').value = '';
+    document.getElementById('fb-role').value = '';
+    document.getElementById('fb-text').value = '';
+    renderAdminFeedback();
+    showToast('✓ Témoignage ajouté');
+  }
+
+  function deleteFeedback(id) {
+    data.feedback = data.feedback.filter(f => f.id !== id);
+    save(); renderAdminFeedback();
+    showToast('Témoignage supprimé', '#8B8BA7');
+  }
+
+  function renderAdminFeedback() {
+    const list = document.getElementById('admin-feedback-list');
+    if (!data.feedback.length) {
+      list.innerHTML = '<div class="list-empty">Aucun témoignage ajouté.</div>'; return;
+    }
+    list.innerHTML = data.feedback.map(f => `
+      <div class="admin-item">
+        <div class="admin-item-img" style="background:linear-gradient(135deg,#1e1b4b,#2d1b69)">💬</div>
+        <div class="admin-item-info">
+          <div class="admin-item-title">${f.user}${f.role ? ` — <span style="color:var(--muted);font-weight:400">${f.role}</span>` : ''}</div>
+          <div class="admin-item-meta">"${f.text.slice(0, 80)}${f.text.length > 80 ? '...' : ''}"</div>
+        </div>
+        <div class="admin-item-actions">
+          <button class="btn-delete" onclick="deleteFeedback(${f.id})">Supprimer</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ====== CONTACT ======
+  function addContact() {
+    const network = document.getElementById('ct-network').value;
+    const name = document.getElementById('ct-name').value.trim();
+    const link = document.getElementById('ct-link').value.trim();
+    if (!name || !link) { showToast('Nom et lien requis', '#ef4444'); return; }
+    data.contacts.push({ id: Date.now(), network, name, link });
+    save();
+    document.getElementById('ct-name').value = '';
+    document.getElementById('ct-link').value = '';
+    renderAdminContact();
+    showToast('✓ Lien ajouté');
+  }
+
+  function deleteContact(id) {
+    data.contacts = data.contacts.filter(c => c.id !== id);
+    save(); renderAdminContact();
+    showToast('Lien supprimé', '#8B8BA7');
+  }
+
+  function renderAdminContact() {
+    const list = document.getElementById('admin-contact-list');
+    if (!data.contacts.length) {
+      list.innerHTML = '<div class="list-empty">Aucun lien ajouté.</div>'; return;
+    }
+    list.innerHTML = data.contacts.map(c => `
+      <div class="admin-item">
+        <div class="admin-item-img" style="background:var(--violet-dim);font-size:1.4rem">${networkIcons[c.network] || '🔗'}</div>
+        <div class="admin-item-info">
+          <div class="admin-item-title">${c.network} — ${c.name}</div>
+          <div class="admin-item-meta">${c.link}</div>
+        </div>
+        <div class="admin-item-actions">
+          <button class="btn-delete" onclick="deleteContact(${c.id})">Supprimer</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderAdminLists() {
+    renderAdminProjects();
+    renderAdminFeedback();
+    renderAdminContact();
+  }
+
+  // ====== PORTFOLIO RENDER ======
+  function renderPortfolio() {
+    // Projects
+    const pg = document.getElementById('projects-grid');
+    if (!data.projects.length) {
+      pg.innerHTML = '<div class="empty-state">Aucun projet pour l\'instant.<br>Ajoutez-en depuis le panneau admin.</div>';
+    } else {
+      pg.innerHTML = data.projects.map(p => `
+        <div class="project-card">
+          ${p.img
+            ? `<img class="project-img" src="${p.img}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'project-img-placeholder\\'>📁</div>'">`
+            : '<div class="project-img-placeholder">📁</div>'
+          }
+          <div class="project-body">
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-desc">${p.desc || ''}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Feedback
+    const fg = document.getElementById('feedback-grid');
+    if (!data.feedback.length) {
+      fg.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Aucun avis pour l\'instant.<br>Ajoutez-en depuis le panneau admin.</div>';
+    } else {
+      fg.innerHTML = data.feedback.map(f => `
+        <div class="feedback-card">
+          <div class="feedback-quote">"</div>
+          <p class="feedback-text">${f.text}</p>
+          <div class="feedback-user">${f.user}${f.role ? ` · ${f.role}` : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    // Socials
+    const sl = document.getElementById('socials-list');
+    if (!data.contacts.length) {
+      sl.innerHTML = '<div class="empty-state">Aucun réseau social.<br>Ajoutez-en depuis l\'admin.</div>';
+    } else {
+      sl.innerHTML = data.contacts.map(c => `
+        <a class="social-link" href="${c.link}" target="_blank" rel="noopener">
+          <div class="social-icon">${networkIcons[c.network] || '🔗'}</div>
+          <div>
+            <div class="social-name">${c.network}</div>
+            <div class="social-handle">${c.name}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+  }
+
+  // Init
+  renderPortfolio();
+</script>
+</body>
+</html>
